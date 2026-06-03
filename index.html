@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Task Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>📋 Business Task Manager</h1>
+                <p class="tagline">Manage your tasks efficiently and collaboratively</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Add Task Form -->
+            <section class="add-task-section">
+                <div class="form-container">
+                    <h2>Add New Task</h2>
+                    <form id="taskForm">
+                        <div class="form-group">
+                            <label for="taskTitle">Task Title *</label>
+                            <input 
+                                type="text" 
+                                id="taskTitle" 
+                                placeholder="Enter task title" 
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskDescription">Description</label>
+                            <textarea 
+                                id="taskDescription" 
+                                placeholder="Enter task description (optional)" 
+                                rows="3"
+                            ></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="taskDueDate">Due Date *</label>
+                                <input 
+                                    type="date" 
+                                    id="taskDueDate" 
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="taskPriority">Priority</label>
+                                <select id="taskPriority">
+                                    <option value="Low">Low</option>
+                                    <option value="Medium" selected>Medium</option>
+                                    <option value="High">High</option>
+                                    <option value="Urgent">Urgent</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="taskProgress">Progress (%)</label>
+                                <input 
+                                    type="number" 
+                                    id="taskProgress" 
+                                    min="0" 
+                                    max="100" 
+                                    value="0"
+                                    placeholder="0-100"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskAssignee">Assigned To *</label>
+                            <input 
+                                type="text" 
+                                id="taskAssignee" 
+                                placeholder="Your name or username" 
+                                required
+                            >
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-add">✓ Add Task</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Stats Section -->
+            <section class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalTasks">0</div>
+                    <div class="stat-label">Total Tasks</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="completedTasks">0</div>
+                    <div class="stat-label">Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="inProgressTasks">0</div>
+                    <div class="stat-label">In Progress</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="overdueTasks">0</div>
+                    <div class="stat-label">Overdue</div>
+                </div>
+            </section>
+
+            <!-- Filter Section -->
+            <section class="filter-section">
+                <div class="filter-group">
+                    <button class="filter-btn active" data-filter="all">All Tasks</button>
+                    <button class="filter-btn" data-filter="Urgent">Urgent</button>
+                    <button class="filter-btn" data-filter="High">High Priority</button>
+                    <button class="filter-btn" data-filter="Medium">Medium Priority</button>
+                    <button class="filter-btn" data-filter="Low">Low Priority</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+                <div class="search-group">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="🔍 Search tasks..." 
+                        class="search-input"
+                    >
+                </div>
+            </section>
+
+            <!-- Tasks List -->
+            <section class="tasks-section">
+                <h2>Tasks</h2>
+                <div id="tasksList" class="tasks-list">
+                    <div class="no-tasks">No tasks yet. Add one to get started! 🚀</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Success Message -->
+    <div id="successMessage" class="message message-success">
+        <span id="messageText"></span>
+    </div>
+
+    <!-- Error Message -->
+    <div id="errorMessage" class="message message-error">
+        <span id="errorText"></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

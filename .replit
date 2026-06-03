@@ -1,0 +1,12 @@
+run = "npm start"
+modules = ["nodejs-20"]
+
+[nix]
+channel = "stable-23_11"
+
+[env]
+PATH = "/home/replit/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+[[ports]]
+localPort = 3001
+externalPort = 80
